@@ -1,4 +1,4 @@
-package com.app.visitors.dto;
+package com.project.aura.dto;
 
 import lombok.*;
 import java.time.LocalDateTime;

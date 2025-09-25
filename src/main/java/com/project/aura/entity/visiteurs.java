@@ -16,9 +16,18 @@ public class visiteurs {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "carte_identite_id")
+    private cartes_ids cartes_ids;
+
+    @Column(nullable = false)
+    private String purpose; // ex: visite, entretien, livraison
     private String fullName;
-    private String idNumber; // Numéro de la carte
-    private String purpose;  // Motif de la visite
-    private String host;     // Personne visitée
-    private LocalDateTime checkInTime;
+    private LocalDateTime visitDate;
+
+    @ManyToOne
+    @JoinColumn(name = "registered_by")
+    private utilisateurs registeredBy;
+    private LocalDateTime createdOn;
+    private LocalDateTime updatedOn;
 }

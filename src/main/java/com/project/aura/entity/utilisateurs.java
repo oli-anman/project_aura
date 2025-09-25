@@ -3,29 +3,30 @@ package com.project.aura.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.LocalDateTime;
+
 @Entity
 @Table(name = "utilisateurs")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class user {
-
+public class utilisateurs {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(unique = true, nullable = false)
+    @Column(nullable = false, unique = true)
+    private String username;
+
+    @Column(nullable = false, unique = true)
     private String email;
 
     @Column(nullable = false)
     private String password;
 
-    @Enumerated(EnumType.STRING)
-    private Role role;
+    private String role; // e.g. ADMIN, SECURITY, USER
 
-    public enum Role {
-        ADMIN,
-        AGENT
-    }
+    private LocalDateTime createdOn;
+    private LocalDateTime updatedOn;
 }
