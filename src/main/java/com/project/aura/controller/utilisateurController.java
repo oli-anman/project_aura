@@ -35,7 +35,6 @@ public class utilisateurController {
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
-
     @PutMapping("/{id}")
     public ResponseEntity<UtilisateurDTO> updateUtilisateur(
             @PathVariable Long id,
