@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class cartes_ids {
+public class cartesIds {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

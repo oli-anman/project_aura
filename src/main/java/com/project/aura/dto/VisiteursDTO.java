@@ -9,9 +9,10 @@ import java.time.LocalDateTime;
 @Builder
 public class VisiteursDTO {
     private Long id;
-    private String fullName;
-    private String idNumber;
     private String purpose;
-    private String host;
-    private LocalDateTime checkInTime;
+    private String fullName;
+    private LocalDateTime visitDate;
+
+    private Long carteIdentiteId; // référence à la carte d’identité
+    private Long registeredById;  // référence à l’utilisateur
 }

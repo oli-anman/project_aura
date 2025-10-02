@@ -1,6 +1,6 @@
 package com.project.aura.controller;
 
-import com.project.aura.entity.utilisateurs;
+import com.project.aura.dto.UtilisateurDTO;
 import com.project.aura.service.utilisateursService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,20 +18,30 @@ public class utilisateurController {
     }
 
     @PostMapping
-    public ResponseEntity<utilisateurs> createUtilisateur(@RequestBody utilisateurs utilisateur) {
-        return ResponseEntity.ok(utilisateursService.saveUtilisateur(utilisateur));
+    public ResponseEntity<UtilisateurDTO> createUtilisateur(
+            @RequestBody UtilisateurDTO utilisateurDTO,
+            @RequestParam(required = true) String password) {
+        return ResponseEntity.ok(utilisateursService.saveUtilisateur(utilisateurDTO, password));
     }
 
     @GetMapping
-    public ResponseEntity<List<utilisateurs>> getAllUtilisateurs() {
+    public ResponseEntity<List<UtilisateurDTO>> getAllUtilisateurs() {
         return ResponseEntity.ok(utilisateursService.getAllUtilisateurs());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<utilisateurs> getUtilisateurById(@PathVariable Long id) {
+    public ResponseEntity<UtilisateurDTO> getUtilisateurById(@PathVariable Long id) {
         return utilisateursService.getUtilisateurById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<UtilisateurDTO> updateUtilisateur(
+            @PathVariable Long id,
+            @RequestBody UtilisateurDTO utilisateurDTO,
+            @RequestParam(required = false) String password) {
+        return ResponseEntity.ok(utilisateursService.updateUtilisateur(id, utilisateurDTO, password));
     }
 
     @DeleteMapping("/{id}")

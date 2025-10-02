@@ -18,7 +18,7 @@ public class visiteurs {
 
     @ManyToOne(optional = false)
     @JoinColumn(name = "carte_identite_id")
-    private cartes_ids cartes_ids;
+    private cartesIds cartesIds;
 
     @Column(nullable = false)
     private String purpose; // ex: visite, entretien, livraison
